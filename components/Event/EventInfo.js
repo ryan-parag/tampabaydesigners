@@ -6,11 +6,15 @@ import { MapPin, Clock, ExternalLink } from 'react-feather'
 import Box from '@components/Box'
 import AddToCalendar from './AddToCalendar';
 import config from '../../siteconfig.json'
+import { useEventTiming } from '@utils/eventTiming'
 import PageIcon from '@components/PageIcon';
 
-const EventInfo = ({ event, date, location, diff }) => {
+const EventInfo = ({ event, date, location }) => {
 
   const { data, error } = useSWR(`/api/hangout-locations/${location}`, fetcher);
+  const timing = useEventTiming(event?.date)
+  const isPast = Boolean(timing?.isPast)
+  const showTiming = timing && timing.label && !isPast
 
   return(
     <div className="grid grid-cols-1">
@@ -21,7 +25,7 @@ const EventInfo = ({ event, date, location, diff }) => {
           transition={{ duration: 0.3, delay: 0.5 }}
         >
           {
-            !(diff && diff < 0) && (
+            !isPast && (
               <a
                 href={event?.link || config.meetupUrl}
                 target="_blank"
@@ -35,20 +39,28 @@ const EventInfo = ({ event, date, location, diff }) => {
             )
           }
           {
-            diff && diff >= 0 && diff <= 7 ? (
-              <span className="mb-2 flex items-center w-full text-sm font-semibold text-yellow-700 dark:text-yellow-500">Starts in {diff} day{diff !== 1 && 's'} 🎉</span>
+            showTiming ? (
+              <span className={`mb-2 flex items-center gap-2 w-full text-sm font-semibold ${timing.status === 'live' ? 'text-green-700 dark:text-green-400' : 'text-yellow-700 dark:text-yellow-500'}`}>
+                {timing.status === 'live' && (
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 motion-safe:animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                  </span>
+                )}
+                {timing.label}
+              </span>
             )
             :
             null
           }
           {
-            diff && diff < 0 ? (
+            isPast ? (
               <span className="mb-2 flex items-center w-full text-sm font-semibold text-red-700 dark:text-red-500">This event already took place</span>
             )
             :
             null
           }
-          <div className="flex items-center mb-2 text-black text-opacity-60 dark:text-white dark:text-opacity-50">
+          <div className="flex items-center mb-2 text-black/60 dark:text-white/50">
             <span className="pr-2 mt-0 mb-0 text-sm">Date and time</span>
             <Clock size={'16'}/>
           </div>
@@ -56,7 +68,7 @@ const EventInfo = ({ event, date, location, diff }) => {
             {date}
           </p>
           {
-            event && diff && diff >= 0 ? (
+            event && !isPast ? (
               <div className="my-2">
                 <AddToCalendar
                   name={event.name}
@@ -70,7 +82,7 @@ const EventInfo = ({ event, date, location, diff }) => {
             null
           }
         </motion.div>
-        <hr className="my-4 border-b border-gray-400 border-opacity-10 dark:border-gray-400 dark:border-opacity-10"/>
+        <hr className="my-4 border-b border-gray-400/10 dark:border-gray-400/10"/>
         <motion.div
           className="relative w-full opacity-0 top-4"
           animate={{ opacity: 1, top: 0 }}
@@ -79,7 +91,7 @@ const EventInfo = ({ event, date, location, diff }) => {
           {
             data ? (
               <>
-                <div className="flex items-center mb-2 text-black text-opacity-60 dark:text-white dark:text-opacity-50">
+                <div className="flex items-center mb-2 text-black/60 dark:text-white/50">
                   <span className="pr-2 mt-0 mb-0 text-sm">Location</span>
                   <MapPin size={'16'}/>
                 </div>

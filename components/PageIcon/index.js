@@ -52,11 +52,11 @@ const PageIcon = ({type}) => {
 export const Avatar = ({type}) => {
   return(
     <div className="relative w-16 h-16">
-      <span className="z-10 relative inline-flex rounded-full items-center justify-center text-4xl bg-white bg-opacity-70 dark:bg-black dark:bg-opacity-70 w-16 h-16">
+      <span className="z-10 relative inline-flex rounded-full items-center justify-center text-4xl bg-white/70 dark:bg-black/70 w-16 h-16">
         <PageIcon type={type}/>
       </span>
-      <div className="absolute filter opacity-20 blur-lg bg-gradient-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
-      <div className="absolute filter opacity-20 blur-lg bg-gradient-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 transform rotate-6"></div>
+      <div className="absolute opacity-20 blur-lg bg-linear-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
+      <div className="absolute opacity-20 blur-lg bg-linear-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 rotate-6"></div>
     </div>
   )
 }

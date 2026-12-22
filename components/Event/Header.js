@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { GroupLogo } from '@components/Logo'
 import { CalendarMobile } from './CalendarItem'
 import Avatar from '@components/Avatar'
+import EventTiming from '@components/EventTiming'
 
 const Header = ({ event }) => {
 
@@ -33,19 +34,21 @@ const Header = ({ event }) => {
   },[copy])
 
   return(
-    <div className="bg-white dark:bg-zinc-900 dark:bg-opacity-70 w-full border-b border-gray-400 border-opacity-10 dark:border-gray-400 dark:border-opacity-10 shadow-lg relative">
+    <div style={{ viewTransitionName: 'event-card' }} className="bg-white dark:bg-zinc-900/70 w-full border-b border-gray-400/10 dark:border-gray-400/10 shadow-lg relative">
       <div className="w-full md:hidden">
         <CalendarMobile
           date={event.date}
           time={moment(event.date).format('LT')}
-          diff={event.diff}
           padding={'3'}
         />
       </div>
       <div className="container px-3 pb-8 pt-12 md:pt-8 mx-auto lg:w-1/2 flex">
         <div className="flex-1 pr-4">
-          <span className="text-xs lg:text-sm hidden md:block">{moment(event.date).format('LLLL')}</span>
-          <h1 className="my-3 text-2xl lg:text-4xl">{event.name}</h1>
+          <div className="hidden md:flex flex-wrap items-center gap-2 text-xs lg:text-sm">
+            <span>{moment(event.date).format('LLLL')}</span>
+            <EventTiming date={event.date} />
+          </div>
+          <h1 className="my-3 text-2xl lg:text-4xl" style={{ viewTransitionName: 'event-title' }}>{event.name}</h1>
           <motion.div
             className="relative flex items-center opacity-0"
             animate={{ opacity: 1 }}

@@ -93,7 +93,7 @@ export default function Attend({event}) {
         }
         {
           status && (
-            <span role="status" className="text-xs mt-2 text-black text-opacity-60 dark:text-white dark:text-opacity-60">
+            <span role="status" className="text-xs mt-2 text-black/60 dark:text-white/60">
               {status}
             </span>
           )
