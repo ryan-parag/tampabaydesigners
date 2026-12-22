@@ -10,13 +10,15 @@ import { Event } from '@components/ListItem'
 import { Loading } from '@components/DataStates'
 import Tag from '@components/Tag'
 import { formatDateParts } from '@utils/date'
-import moment from 'moment'
+import EventTiming from '@components/EventTiming'
+import { useViewTransition } from '@utils/viewTransition'
 
 // Single-line rows for every hangout and cowork in the next 30 days -
 // skipped entirely if there are none.
 export const NextEvent = () => {
 
   const { data, error } = useSWR('/api/next-events', fetcher);
+  const navigate = useViewTransition()
 
   if (!data && !error) {
     return (
@@ -33,14 +35,15 @@ export const NextEvent = () => {
   if (items.length === 0) return null
 
   return(
-    <FadeIn delay={0.24} className="my-4 mx-4 border border-black/10 dark:border-white/10 rounded divide-y divide-black divide-opacity-10 dark:divide-white dark:divide-opacity-10 bg-white/30 dark:bg-black/30">
+    <FadeIn delay={0.24} className="my-4 mx-4 border border-black/10 dark:border-white/10 rounded-sm divide-y divide-black/10 dark:divide-white/10 bg-white/30 dark:bg-black/30">
       <div className="text-xs py-2 px-4">In the next 30 days...</div>
       {
         items.map(item => (
           <Link
             key={item.id}
             href={`/events/${item.id}`}
-            className={`flex flex-col md:flex-row items-start md:items-center text-left justify-between px-4 py-3 text-sm transition opacity-90 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/5 gap-2 lg:gap-4 group ${item.id === items[0].id && 'font-bold'}`}
+            onClick={navigate(`/events/${item.id}`)}
+            className={`flex flex-col md:flex-row items-start md:items-center text-left justify-between px-4 py-3 text-sm transition opacity-90 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/5 gap-2 group ${item.id === items[0].id && 'font-bold'}`}
           >
             <span className="inline-flex text-left items-center min-w-0 gap-2">
               <Tag color={item.type === 'hangout' ? 'blue' : 'green'}>
@@ -55,10 +58,8 @@ export const NextEvent = () => {
             <div className="flex items-center justify-between gap-2 w-full">
               <span className="min-w-0 truncate">{item.locationName}</span>
               <div className="inline-flex items-center gap-2">
-                {
-                  items[0].id === item.id && (<span className="hidden md:inline-flex uppercase text-[9px] tracking-wider font-bold py-0 px-2 rounded-full bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 border border-yellow-500/20">{moment(item.date).fromNow()}</span>)
-                }
-                <span className="whitespace-nowrap text-xs font-mono text-black text-opacity-50 dark:text-white dark:text-opacity-50">
+                <EventTiming date={item.date} hidePast />
+                <span className="whitespace-nowrap text-xs font-mono text-black/50 dark:text-white/50">
                   {formatDateParts(item.date).monthString} {formatDateParts(item.date).numString} · {formatDateParts(item.date).timeString}
                 </span>
               </div>
@@ -132,14 +133,14 @@ const EmailSignup = ({ header, beforeInput, afterInput, successMessage, padded }
                 <input
                   type="email"
                   placeholder="Enter email..."
-                  className="block border border-transparent transition w-full rounded-lg p-6 bg-white bg-opacity-80 dark:bg-black dark:bg-opacity-80 backdrop-blur-md focus:bg-opacity-100 dark:focus:bg-opacity-100 focus:outline-none focus:border-black focus:border-opacity-20 dark:focus:border-white dark:focus:border-opacity-20"
+                  className="block border border-transparent transition w-full rounded-lg p-6 bg-white/80 dark:bg-black/80 focus:bg-white dark:focus:bg-black backdrop-blur-md focus:outline-hidden focus:border-black/20 dark:focus:border-white/20"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                 />
                 {
                   email.length > 0 && (
                     <motion.button
-                      className="px-6 rounded-r-lg absolute right-0 top-0 bottom-0 bg-gradient-to-t from-yellow-500 via-yellow-400 to-yellow-300 text-black text-opacity-70 h-full text-shadow disabled:opacity-60"
+                      className="px-6 rounded-r-lg absolute right-0 top-0 bottom-0 bg-linear-to-t from-yellow-500 via-yellow-400 to-yellow-300 text-black/70 h-full text-shadow disabled:opacity-60"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
@@ -162,7 +163,7 @@ const EmailSignup = ({ header, beforeInput, afterInput, successMessage, padded }
                 )
               }
               <motion.div
-                className="overflow-visible filter blur-3xl bg-gradient-to-r from-red-500 via-pink-500 to-yellow-500 absolute top-0 bottom-0 right-0 left-0"
+                className="overflow-visible blur-3xl bg-linear-to-r from-red-500 via-pink-500 to-yellow-500 absolute top-0 bottom-0 right-0 left-0"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: .3 }}
                 transition={{ duration: 1, delay: 0.7 }}

@@ -1,6 +1,145 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* Dark mode follows a `.dark` class on <html>, set by the theme toggle
+   (see pages/_document.js and utils/theme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Fragment-Sans', sans-serif;
+  --font-serif: 'Fragment-Serif', serif;
+
+  /* Layered shadows in place of borders (https://jakub.kr/work/shadows):
+     a crisp 1px outline, a tight blur hugging the edge, and a soft wash.
+     Hover adds a broader fourth layer for lift. Dark mode swaps the 1px
+     outline to white — black shadows are invisible on a black page.
+     The outline layer is inset so it draws over the card's own frosted
+     background instead of compositing with the gradient orbs behind it. */
+  --shadow-card: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
+  --shadow-card-hover: inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06), 0 8px 16px -4px rgb(0 0 0 / 0.08);
+  --shadow-card-dark: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.32), 0 2px 4px 0 rgb(0 0 0 / 0.24);
+  --shadow-card-dark-hover: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 1px 2px -1px rgb(0 0 0 / 0.44), 0 2px 4px 0 rgb(0 0 0 / 0.32), 0 8px 16px -4px rgb(0 0 0 / 0.4);
+}
+
+/* v4 gives buttons `cursor: default`; keep v3's pointer cursor. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility lead {
+  @apply text-base md:text-xl;
+}
+
+@utility card {
+  @apply bg-gray-400/10 dark:bg-gray-500/10 rounded-sm border border-gray-400/10 dark:border-gray-400/10 p-8 lg:p-14 backdrop-blur-2xl;
+}
+
+@utility button {
+  @apply transition px-4 cursor-pointer py-3 my-2 inline-flex justify-center items-center border bg-black/0 hover:bg-black/5 dark:bg-white/10 dark:hover:bg-white/20 border-black/20 dark:border-white/20 rounded-sm;
+}
+
+@utility button--primary {
+  @apply bg-black/80 hover:bg-black/70 dark:bg-white/90 dark:hover:bg-white/80 text-white dark:text-black;
+}
+
+@utility button--red {
+  @apply bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/30 border-red-500/20 dark:border-red-500/20 text-red-900 dark:text-yellow-100;
+}
+
+@utility button--blue {
+  @apply bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/50 dark:hover:bg-blue-900/30 border-blue-500/20 dark:border-blue-500/20 text-blue-900 dark:text-blue-100;
+}
+
+@utility button--green {
+  @apply bg-green-100 hover:bg-green-200 dark:bg-green-900/50 dark:hover:bg-green-900/30 border-green-500/20 dark:border-green-500/20 text-green-900 dark:text-green-100;
+}
+
+@utility button--indigo {
+  @apply bg-indigo-100 hover:bg-indigo-200 dark:bg-indigo-900/50 dark:hover:bg-indigo-900/30 border-indigo-500/20 dark:border-indigo-500/20 text-indigo-900 dark:text-indigo-100;
+}
+
+@utility button--yellow {
+  @apply bg-yellow-100 hover:bg-yellow-200 dark:bg-yellow-900/50 dark:hover:bg-yellow-900/30 border-yellow-500/20 dark:border-yellow-500/20 text-yellow-900 dark:text-yellow-100;
+}
+
+@utility prose {
+  & blockquote {
+    @apply font-normal border-l-2 border-gray-200 dark:border-gray-800 dark:text-gray-400;
+  }
+
+  & img {
+    @apply w-full rounded-md;
+  }
+
+  & a {
+    @apply px-0.5 -mx-0.5 font-medium no-underline bg-yellow-400/20 dark:bg-gray-100/20 md:hover:bg-yellow-400/30 md:dark:hover:bg-yellow-500 rounded-xs text-gray-900 dark:text-gray-300 md:dark:hover:text-gray-900 wrap-break-word;
+  }
+
+  & a code {
+    @apply px-0.5 -mx-0.5 font-medium no-underline bg-yellow-400/20 hover:bg-yellow-400/30 dark:bg-gray-100/20 dark:hover:bg-yellow-500 rounded-xs text-gray-900 dark:text-gray-300 dark:hover:text-gray-900;
+  }
+
+  & table {
+    @apply text-gray-900 dark:text-gray-50;
+  }
+
+  & b {
+    @apply font-bold;
+  }
+
+  & strong {
+    @apply font-bold;
+  }
+
+  & hr {
+    @apply border-black/20 dark:border-white/10;
+  }
+
+  & pre {
+    @apply px-8 py-6 space-y-4 text-sm text-gray-800 bg-gray-400/5 border-gray-300 rounded-sm dark:border-gray-800 dark:text-gray-200;
+  }
+
+  & p {
+    @apply wrap-break-word mb-6;
+    word-break: break-word;
+  }
+
+  & p + p {
+    margin-top: 0;
+  }
+
+  & code {
+    @apply text-gray-800 dark:text-gray-200 px-1 py-0.5 border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900;
+  }
+
+  & code {
+    @apply text-base;
+  }
+
+  & pre {
+    @apply text-base;
+  }
+}
 
 @font-face {
   font-family: 'Fragment-Serif';
@@ -37,7 +176,7 @@
 @layer base {
 
   body {
-    @apply font-sans bg-white text-gray-900 text-opacity-75 dark:bg-black dark:text-white dark:text-opacity-75;
+    @apply font-sans bg-white text-gray-900/75 dark:text-white/75 dark:bg-black;
   }
 
   small {
@@ -45,7 +184,7 @@
   }
 
   p {
-    @apply mb-3 mt-3 leading-relaxed
+    @apply mb-3 mt-3 leading-relaxed;
   }
 
   p + p {
@@ -53,11 +192,11 @@
   }
 
   h1+p,h2+p,h3+p,h4+p,h5+p,h6+p {
-    @apply mt-4
+    @apply mt-4;
   }
 
   h1,h2,h3,h4,h5,h6 {
-    @apply font-normal font-serif text-black dark:text-white text-opacity-100 dark:text-opacity-100 leading-snug;
+    @apply font-normal font-serif text-black dark:text-white leading-snug;
   }
 
   h6 {
@@ -84,92 +223,25 @@
     @apply text-4xl;
   }
 }
+/* View transitions (utils/viewTransition.js). Only run when the browser
+   supports them and the visitor hasn't asked for reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
 
-@layer components {
-  .lead {
-    @apply text-base md:text-xl
-  }
+::view-transition-group(event-card),
+::view-transition-group(event-title) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-  .card {
-    @apply bg-gray-400 bg-opacity-10 rounded border border-gray-400 border-opacity-10 dark:bg-gray-500 dark:bg-opacity-10 dark:border-gray-400 dark:border-opacity-10 p-8 lg:p-14 backdrop-filter backdrop-blur-2xl;
-  }
-
-  .button {
-    @apply transition px-4 cursor-pointer py-3 my-2 inline-flex justify-center items-center border bg-black bg-opacity-0 border-black border-opacity-20 dark:bg-white dark:bg-opacity-10 dark:border-white dark:border-opacity-20 rounded dark:hover:bg-opacity-20 hover:bg-opacity-5;
-  }
-
-  .button--primary {
-    @apply bg-black bg-opacity-80 text-white hover:bg-opacity-70 dark:bg-white dark:bg-opacity-90 dark:text-black dark:hover:bg-opacity-80;
-  }
-
-  .button--red {
-    @apply bg-red-100 bg-opacity-100 border-red-500 border-opacity-20 dark:bg-red-900 dark:bg-opacity-50 dark:border-red-500 dark:border-opacity-20 dark:hover:bg-opacity-30 dark:hover:bg-red-900 hover:bg-red-200 text-red-900 dark:text-yellow-100;
-  }
-
-  .button--blue {
-    @apply bg-blue-100 bg-opacity-100 border-blue-500 border-opacity-20 dark:bg-blue-900 dark:bg-opacity-50 dark:border-blue-500 dark:border-opacity-20 dark:hover:bg-opacity-30 dark:hover:bg-blue-900 hover:bg-blue-200 text-blue-900 dark:text-blue-100;
-  }
-
-  .button--green {
-    @apply bg-green-100 bg-opacity-100 border-green-500 border-opacity-20 dark:bg-green-900 dark:bg-opacity-50 dark:border-green-500 dark:border-opacity-20 dark:hover:bg-opacity-30 dark:hover:bg-green-900 hover:bg-green-200 text-green-900 dark:text-green-100;
-  }
-
-  .button--indigo {
-    @apply bg-indigo-100 bg-opacity-100 border-indigo-500 border-opacity-20 dark:bg-indigo-900 dark:bg-opacity-50 dark:border-indigo-500 dark:border-opacity-20 dark:hover:bg-opacity-30 dark:hover:bg-indigo-900 hover:bg-indigo-200 text-indigo-900 dark:text-indigo-100;
-  }
-
-  .button--yellow {
-    @apply bg-yellow-100 bg-opacity-100 border-yellow-500 border-opacity-20 dark:bg-yellow-900 dark:bg-opacity-50 dark:border-yellow-500 dark:border-opacity-20 dark:hover:bg-opacity-30 dark:hover:bg-yellow-900 hover:bg-yellow-200 text-yellow-900 dark:text-yellow-100;
-  }
-  
-  .prose blockquote {
-    @apply font-normal border-l-2 border-gray-200 dark:border-gray-800 dark:text-gray-400;
-  }
-  
-  .prose img {
-    @apply w-full rounded-md;
-  }
-  
-  .prose a {
-    @apply px-0.5 -mx-0.5 font-medium no-underline bg-yellow-400 rounded-sm dark:bg-gray-100 dark:bg-opacity-20 text-gray-900 dark:text-gray-300 bg-opacity-20 md:hover:bg-opacity-30 md:dark:hover:bg-yellow-500 md:dark:hover:bg-opacity-100 md:dark:hover:text-gray-900 break-words;
-  }
-  
-  .prose a code {
-    @apply px-0.5 -mx-0.5 font-medium no-underline bg-yellow-400 rounded-sm dark:bg-gray-100 dark:bg-opacity-20 text-gray-900 dark:text-gray-300 bg-opacity-20 hover:bg-opacity-30 dark:hover:bg-yellow-500 dark:hover:bg-opacity-100 dark:hover:text-gray-900;
-  }
-  
-  .prose table {
-    @apply text-gray-900 dark:text-gray-50;
-  }
-  
-  .prose b,
-  .prose strong {
-    @apply font-bold;
-  }
-  
-  .prose hr {
-    @apply border-black dark:border-white border-opacity-20 dark:border-opacity-10;
-  }
-  
-  .prose pre {
-    @apply px-8 py-6 space-y-4 text-sm text-gray-800 bg-gray-400 border-gray-300 rounded bg-opacity-5 dark:border-gray-800 dark:text-gray-200;
-  }
-  
-  .prose p {
-    @apply break-words mb-6;
-    word-break: break-word;
-  }
-  
-  .prose p + p {
-    margin-top: 0;
-  }
-  
-  .prose code {
-    @apply text-gray-800 dark:text-gray-200 px-1 py-0.5 border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900;
-  }
-  
-  .prose code,
-  .prose pre {
-    @apply text-base;
-  }
+/* Scale the title snapshots by height so text grows smoothly from card to
+   page heading instead of stretching to the new width. */
+::view-transition-old(event-title),
+::view-transition-new(event-title) {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: left top;
 }

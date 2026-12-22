@@ -7,7 +7,7 @@ const Collapse = ({title, children}) => {
   const [open, setOpen] = useState(false)
 
   return(
-    <div className={`border-b border-black border-opacity-10 dark:border-white dark:border-opacity-10`}>
+    <div className={`border-b border-black/10 dark:border-white/10`}>
       <button
         type="button"
         aria-expanded={open}
@@ -15,7 +15,7 @@ const Collapse = ({title, children}) => {
         className="select-none w-full py-6 font-bold text-left transition bg-transparent hover:text-black dark:hover:text-white flex text-base lg:text-lg items-center justify-between"
       >
         {title}
-        <div className={`transform relative transition opacity-60 ${open ? 'rotate-180' : ''}`}>
+        <div className={`relative transition opacity-60 ${open ? 'rotate-180' : ''}`}>
           <ChevronDown/>
         </div>
       </button>
