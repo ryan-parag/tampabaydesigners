@@ -79,6 +79,7 @@ const Index = ({ title, description, ...props }) => {
 
   // Seed with a real gif so the first render never requests /static/undefined
   const [isRandom, setIsRandom] = useState(gifs[0])
+  const [selectedImage, setSelectedImage] = useState(null)
   const [hoverRef, isHovered] = useHover()
 
   const [openPhoto, setOpenPhoto] = useState(null)
@@ -87,6 +88,14 @@ const Index = ({ title, description, ...props }) => {
   useEffect(() => {
     setIsRandom(randomFact())
   }, [])
+
+  const openLightbox = (src) => {
+    setSelectedImage(src)
+  }
+
+  const closeLightbox = () => {
+    setSelectedImage(null)
+  }
 
   return (
     <Layout pageTitle={title} description={description} ogImage={'/tbd-sm.png'}>
@@ -218,9 +227,9 @@ const Index = ({ title, description, ...props }) => {
               />
             </FadeIn>
           </div>
-        </div>
-      </section>
-    </Layout>
+        </section>
+      </Layout>
+    </>
   )
 }
 

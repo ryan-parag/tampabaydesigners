@@ -13,10 +13,8 @@ import { formatDateParts } from '@utils/date'
 import EventTiming from '@components/EventTiming'
 import { useViewTransition } from '@utils/viewTransition'
 
-const withinNextDays = (item, days) => item && item.diff >= 0 && item.diff <= days
-
-// Single-line rows for the next hangout and next cowork, each only shown if
-// it falls within the next 30 days - skipped entirely otherwise.
+// Single-line rows for every hangout and cowork in the next 30 days -
+// skipped entirely if there are none.
 export const NextEvent = () => {
 
   const { data, error } = useSWR('/api/next-events', fetcher);
@@ -32,9 +30,7 @@ export const NextEvent = () => {
 
   if (!data) return null
 
-  const items = [data.hangout, data.cowork]
-    .filter(item => withinNextDays(item, 30))
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
+  const items = data.items ?? []
 
   if (items.length === 0) return null
 
@@ -49,19 +45,24 @@ export const NextEvent = () => {
             onClick={navigate(`/events/${item.id}`)}
             className={`flex flex-col md:flex-row items-start md:items-center text-left justify-between px-4 py-3 text-sm transition opacity-90 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/5 gap-2 group ${item.id === items[0].id && 'font-bold'}`}
           >
-            <span className="inline-flex text-left flex-col md:flex-row items-start md:items-center min-w-0 gap-2">
+            <span className="inline-flex text-left items-center min-w-0 gap-2">
               <Tag color={item.type === 'hangout' ? 'blue' : 'green'}>
                 <span className="font-bold font-mono leading-tight whitespace-nowrap group-hover:scale-105 transition">
                   { item.type === 'hangout' ? 'Hangout' : 'Cowork' }
                 </span>
               </Tag>
-              <span className="min-w-0 truncate">{item.locationName}</span>
+              {
+                items[0].id === item.id && (<span className="inline-flex md:hidden uppercase text-[9px] tracking-wider font-bold py-0 px-2 rounded-full bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 border border-yellow-500/20">{moment(item.date).fromNow()}</span>)
+              }
             </span>
+            <div className="flex items-center justify-between gap-2 w-full">
+              <span className="min-w-0 truncate">{item.locationName}</span>
               <div className="inline-flex items-center gap-2">
                 <EventTiming date={item.date} hidePast />
                 <span className="whitespace-nowrap text-xs font-mono text-black/50 dark:text-white/50">
                   {formatDateParts(item.date).monthString} {formatDateParts(item.date).numString} · {formatDateParts(item.date).timeString}
                 </span>
+              </div>
               </div>
           </Link>
         ))
