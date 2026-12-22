@@ -39,7 +39,7 @@ const YearTabs = ({ years, active, onSelect }) => {
               tabIndex={selected ? 0 : -1}
               onClick={() => onSelect(year)}
               onKeyDown={e => onKeyDown(e, i)}
-              className={`rounded-full inline-flex items-center text-sm font-mono tracking-wide py-1 px-4 border shadow transition active:scale-[97%] ${selected ? 'bg-black text-white dark:bg-white dark:text-black font-semibold' : 'bg-white dark:bg-white dark:bg-opacity-5 dark:border-white dark:border-opacity-10 text-black text-opacity-60 dark:text-white dark:text-opacity-60 hover:text-opacity-100 dark:hover:text-opacity-100'}`}
+              className={`rounded-full inline-flex items-center text-sm font-mono tracking-wide py-1 px-4 border shadow transition active:scale-[97%] ${selected ? 'bg-black text-white dark:bg-white dark:text-black font-semibold' : 'bg-white dark:bg-black dark:bg-opacity-5 border-black/20 dark:border-white/20 dark:border-opacity-10 text-black text-opacity-60 dark:text-white dark:text-opacity-60 hover:text-opacity-100 dark:hover:text-opacity-100'}`}
             >
               {year}
             </button>

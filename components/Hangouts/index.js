@@ -9,6 +9,7 @@ import fetcher from '@utils/fetcher';
 import { Event } from '@components/ListItem'
 import { Loading } from '@components/DataStates'
 import Tag from '@components/Tag'
+import moment from 'moment'
 import { formatDateParts } from '@utils/date'
 import EventTiming from '@components/EventTiming'
 import { useViewTransition } from '@utils/viewTransition'

@@ -227,9 +227,9 @@ const Index = ({ title, description, ...props }) => {
               />
             </FadeIn>
           </div>
-        </section>
-      </Layout>
-    </>
+        </div>
+      </section>
+    </Layout>
   )
 }
 
