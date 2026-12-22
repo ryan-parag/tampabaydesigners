@@ -12,7 +12,7 @@ const ButtonLink = ({href, children}) => {
     <a
       href={href}
       title={href}
-      className="rounded py-1 px-2 text-sm transition backdrop-blur bg-black dark:bg-white dark:bg-opacity-10 dark:hover:bg-opacity-20 bg-opacity-5 hover:bg-opacity-10 inline-flex items-center mr-4"
+      className="rounded-sm py-1 px-2 text-sm transition backdrop-blur-sm bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 inline-flex items-center mr-4"
     >
       {children}
     </a>
@@ -85,7 +85,7 @@ const Page = ({ siteTitle, frontmatter, markdownBody, description }) => {
               </div>
             </motion.div>
           </div>
-          <hr className="my-8 border-black dark:border-white border-opacity-20 dark:border-opacity-10"/>
+          <hr className="my-8 border-black/20 dark:border-white/10"/>
           <motion.article
             className="opacity-0 top-4 relative prose"
             animate={{ opacity: 1, top: 0 }}

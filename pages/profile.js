@@ -32,7 +32,7 @@ const ProfilePage = ({ title, description, ...props }) => {
             : user ? (
               <>
                 <Box p={'0'}>
-                  <div className="px-3 py-3 border-b border-black border-opacity-10 dark:border-white dark:border-opacity-10 flex items-center justify-between">
+                  <div className="px-3 py-3 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
                     <h6>Your profile</h6>
                     <a className="button button--primary my-0" href="/api/auth/logout">Sign Out</a>
                   </div>

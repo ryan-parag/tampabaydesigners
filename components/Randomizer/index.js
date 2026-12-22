@@ -31,7 +31,7 @@ export const Hero = () => {
         options.map((image, i) => (
           <motion.img
             key={i}
-            className={`w-24 transition opacity-0 transform absolute ${image.classes}`}
+            className={`w-24 transition opacity-0 absolute ${image.classes}`}
             src={`/static/events/${image.name}.png`}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.3*i }}
@@ -44,7 +44,7 @@ export const Hero = () => {
 
 export const SelectButton = ({ label, active }) => {
   return(
-    <div className={`relative card p-4 border h-40 w-40 font-bold rounded-lg flex flex-col items-center justify-center text-center ${active ? 'border-green-500 border-2 bg-green-500 bg-opacity-20' : 'border-black border-opacity-20 dark:border-white dark:border-opacity-5'}`}>
+    <div className={`relative card p-4 border h-40 w-40 font-bold rounded-lg flex flex-col items-center justify-center text-center ${active ? 'border-green-500 border-2 bg-green-500/20' : 'border-black/20 dark:border-white/5'}`}>
       <div className={`w-16 h-16 card p-0 ${active ? 'text-green-600 dark:text-green-500' : 'text-current'} inline-flex items-center justify-center mb-2 rounded-full`}>
         <MapPin size={'24'}/>
       </div>
@@ -72,7 +72,7 @@ export const EventCard = () => {
 
   return(
     <div className={`card h-32 w-32 overflow-hidden relative`}>
-      <img className="rounded-lg w-24 h-24 absolute select-none top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition hover:rotate-6 hover:scale-110" src={`/static/events/${randomOption}.png`} alt=""/>
+      <img className="rounded-lg w-24 h-24 absolute select-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition hover:rotate-6 hover:scale-110" src={`/static/events/${randomOption}.png`} alt=""/>
     </div>
   )
 }
@@ -81,7 +81,7 @@ export const Row = ({ shift, end }) => {
   return(
     <motion.div
       style={{ transform: `translateX(${shift})`}}
-      className="grid grid-cols-12 transition gap-4 w-max transform"
+      className="grid grid-cols-12 transition gap-4 w-max"
       animate={{ transform: `translateX(${end})` }}
       transition={{ duration: delay }}
     >
@@ -161,7 +161,7 @@ export const RandomSection = ({ setGenerated, region, data}) => {
         :
         (
           <>
-            <div className="card absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex items-center text-center flex-col shadow-2xl">
+            <div className="card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center text-center flex-col shadow-2xl">
               <Loader
                 size={'32'}
                 className="animate-spin mb-2"

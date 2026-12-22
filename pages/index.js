@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import FadeIn from '@components/FadeIn'
 import Layout from '@components/Layout'
@@ -8,25 +8,36 @@ import Box, { BoxLink } from '@components/Box'
 import useHover from '@utils/useHover'
 import config from '../siteconfig.json'
 import Image from 'next/image'
+import Polaroid from '@components/Polaroid'
+import Lightbox from '@components/Lightbox'
+
+// Hero photos. width/height are the files' real pixel sizes, so the lightbox
+// can reserve space before the image loads. Add a `caption` to show one under
+// the enlarged photo instead of the alt text.
+const polaroids = [
+  { src: '/static/hero-1.jpeg', width: 5712, height: 4284, rotate: -2, alt: 'Designers chatting on patio couches at an outdoor hangout' },
+  { src: '/static/hero-2.jpeg', width: 4284, height: 5712, rotate: 3, alt: 'A long table of designers at an evening hangout in a string-lit bar' },
+  { src: '/static/hero-3.jpeg', width: 2856, height: 2142, rotate: -6, alt: 'Designers coworking with laptops and coffee at a cafe table' },
+]
 
 const AbsoluteImages = () => {
 
   const images = [
     {
       type: 'triangle',
-      classes: 'w-28 -z-3 rotate-45 filter blur -top-12 left-48'
+      classes: 'w-28 -z-3 rotate-45 blur-sm -top-12 left-48'
     }, {
       type: 'diamond',
-      classes: 'w-20 md:w-36 -z-3 filter blur -bottom-2/3 -left-16 md:-left-20'
+      classes: 'w-20 md:w-36 -z-3 blur-sm -bottom-2/3 -left-16 md:-left-20'
     }, {
       type: 'oval',
-      classes: 'w-32 md:w-40 -z-3 filter blur z-10 -bottom-96 right-48'
+      classes: 'w-32 md:w-40 -z-3 blur-sm z-10 -bottom-96 right-48'
     }, {
       type: 'pentagon',
-      classes: 'w-20 md:w-32 z-10 filter blur -bottom-full left-32'
+      classes: 'w-20 md:w-32 z-10 blur-sm -bottom-full left-32'
     }, {
       type: 'quarter',
-      classes: 'rotate-12 w-24 -z-3 filter blur -bottom-12 right-36'
+      classes: 'rotate-12 w-24 -z-3 blur-sm -bottom-12 right-36'
     }
   ]
   return(
@@ -36,7 +47,7 @@ const AbsoluteImages = () => {
           <motion.img
             key={i}
             src={`static/${item.type}.png`}
-            className={`transform absolute opacity-0 select-none pointer-events-none ${item.classes}`}
+            className={`absolute opacity-0 select-none pointer-events-none ${item.classes}`}
             animate={{ opacity: .1 }}
             transition={{ duration: 0.8, delay: 0.3*i }}
           />
@@ -70,12 +81,16 @@ const Index = ({ title, description, ...props }) => {
   const [isRandom, setIsRandom] = useState(gifs[0])
   const [hoverRef, isHovered] = useHover()
 
+  const [openPhoto, setOpenPhoto] = useState(null)
+  const closePhoto = useCallback(() => setOpenPhoto(null), [])
+
   useEffect(() => {
     setIsRandom(randomFact())
   }, [])
 
   return (
     <Layout pageTitle={title} description={description} ogImage={'/tbd-sm.png'}>
+      <Lightbox image={openPhoto} onClose={closePhoto} />
       <section
       className="relative pt-24 lg:pt-40 pb-24 flex items-start lg:items-center w-full overflow-x-hidden"
         style={{
@@ -88,53 +103,23 @@ const Index = ({ title, description, ...props }) => {
         <div className="container p-3 mx-auto lg:w-1/2">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
             <FadeIn
-              className="relative col-span-2 lg:col-span-3"
+              className="relative z-10 col-span-2 lg:col-span-3"
             >
               <AbsoluteImages/>
               <Box p={'0'} mb={'0'} mt={'0'}>
-                <div className="w-full relative transform -top-20 flex items-center gap-0 h-20 left-8">
-                  <div className="relative w-20 h-20">
-                    <motion.div
-                      className="relative w-36 h-36 rounded-xl overflow-hidden border-4 border-white ring-1 ring-black/5 shadow-lg transform -rotate-2"
-                      initial={{ opacity: 0, top: 20 }}
-                      animate={{ opacity: 1, top: 0 }}
-                      transition={{ duration: 0.3, delay: 0.2, ease: 'easeInOut', type: 'spring', stiffness: 150 }}
-                      style={{
-                        backgroundImage: `url('/static/hero-1.jpeg')`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundRepeat: 'no-repeat'
-                      }}
-                    />
-                  </div>
-                  <div className="relative w-20 h-20">
-                    <motion.div
-                      className="relative top-3 w-36 h-36 rounded-xl overflow-hidden border-4 border-white ring-1 ring-black/5 shadow-lg transform rotate-3"
-                      initial={{ opacity: 0, top: 20 }}
-                      animate={{ opacity: 1, top: 0 }}
-                      transition={{ duration: 0.3, delay: 0.5, ease: 'easeInOut', type: 'spring', stiffness: 150 }}
-                      style={{
-                        backgroundImage: `url('/static/hero-2.jpeg')`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundRepeat: 'no-repeat'
-                      }}
-                    />
-                  </div>
-                  <div className="relative w-20 h-20">
-                    <motion.div
-                      className="relative -top-1 w-36 h-36 rounded-xl overflow-hidden border-4 border-white ring-1 ring-black/5 shadow-lg transform -rotate-6"
-                      initial={{ opacity: 0, top: 20 }}
-                      animate={{ opacity: 1, top: 0 }}
-                      transition={{ duration: 0.3, delay: 0.8, ease: 'easeInOut', type: 'spring', stiffness: 150 }}
-                      style={{
-                        backgroundImage: `url('/static/hero-3.jpeg')`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundRepeat: 'no-repeat'
-                      }}
-                    />
-                  </div>
+                <div className="w-full relative -top-20 flex items-center gap-0 h-20 left-8">
+                  {
+                    polaroids.map((photo, i) => (
+                      <Polaroid
+                        key={photo.src}
+                        src={photo.src}
+                        alt={photo.alt}
+                        rotate={photo.rotate}
+                        delay={0.2 + 0.3 * i}
+                        onOpen={() => setOpenPhoto(photo)}
+                      />
+                    ))
+                  }
                 </div>
                 <div className="p-8 pb-0">
                   <h1 className="text-3xl md:text-4xl xl:text-5xl mt-0">Discover design communities in the Tampa Bay area!</h1>
@@ -174,7 +159,7 @@ const Index = ({ title, description, ...props }) => {
             >
               <BoxLink href="/about" p={'0'} mb={'0'} mt={'0'} rotate={'2'}>
                 <span
-                  className="inline-flex items-center transition text-white py-1 px-2 bg-black bg-opacity-60 rounded-full text-xs absolute top-2 right-2 z-10 select-none"
+                  className="inline-flex items-center transition text-white py-1 px-2 bg-black/60 rounded-full text-xs absolute top-2 right-2 z-10 select-none"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse mr-1"></span>
                   {isRandom.artist}
@@ -185,7 +170,7 @@ const Index = ({ title, description, ...props }) => {
                     <p className="text-xs md:text-sm mt-0 mb-0">Learn more about this project</p>
                   </div>
                   <div
-                    className={`absolute transition top-0 left-0 bottom-0 right-0 z-0 filter ${isHovered ? 'blur-sm brightness-75 contrast-125' : 'blur-none'}`}
+                    className={`absolute transition top-0 left-0 bottom-0 right-0 z-0 ${isHovered ? 'blur-xs brightness-75 contrast-125' : 'blur-none'}`}
                     style={{
                       backgroundImage: `url('/static/${isRandom.img}')`,
                       backgroundSize: 'cover',
@@ -194,7 +179,7 @@ const Index = ({ title, description, ...props }) => {
                     }}
                   >
                   </div>
-                  <div className="select-none bg-gradient-to-b z-5 from-transparent to-black opacity-90 absolute top-1/4 left-0 bottom-0 right-0"></div>
+                  <div className="select-none bg-linear-to-b z-5 from-transparent to-black opacity-90 absolute top-1/4 left-0 bottom-0 right-0"></div>
                 </div>
               </BoxLink>
             </FadeIn>

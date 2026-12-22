@@ -35,7 +35,7 @@ const Interviews = ({ interviews, title, description, ...props }) => {
           {
             sorted.length > 0 ? (
               <div>
-                <hr className="mt-8 border-black dark:border-white border-opacity-20 dark:border-opacity-10"/>
+                <hr className="mt-8 border-black/20 dark:border-white/10"/>
                 <div
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-12 px-3"
                 >
@@ -63,7 +63,7 @@ const Interviews = ({ interviews, title, description, ...props }) => {
             :
             (
               <>
-                <hr className="mt-8 mb-8 border-black dark:border-white border-opacity-20 dark:border-opacity-10"/>
+                <hr className="mt-8 mb-8 border-black/20 dark:border-white/10"/>
                 <Box>
                   <div className="text-center py-4">
                     <h1 className="text-6xl mt-0 mb-4">✍️</h1>

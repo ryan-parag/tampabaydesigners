@@ -23,7 +23,6 @@ const Body = ({ event }) => {
           <EventInfo
             date={moment(event.date).format('LLLL')}
             location={event.location}
-            diff={event.diff}
             event={event}
           />
         </div>
@@ -37,7 +36,6 @@ const Body = ({ event }) => {
           <EventInfo
             date={moment(event.date).format('LLLL')}
             location={event.location}
-            diff={event.diff}
             event={event}
           />
         </div>

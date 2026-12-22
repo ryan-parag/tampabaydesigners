@@ -8,6 +8,8 @@ import Tag from '@components/Tag'
 import { ArrowRight, ExternalLink } from 'react-feather'
 import { Avatar } from '@components/PageIcon'
 import EventInterior from '@components/Event/EventInterior'
+import { mutate } from 'swr'
+import { useViewTransition } from '@utils/viewTransition'
 
 const textTruncateLength = 120
 
@@ -19,8 +21,8 @@ const ListItem = ({ children, title, description, href, awaiting }) => {
           children && (
             <div className="relative inline-flex py-3 px-4 mr-4">
               { children }
-              <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
-              <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 transform rotate-6"></div>
+              <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
+              <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 rotate-6"></div>
             </div>
           )
         }
@@ -33,7 +35,7 @@ const ListItem = ({ children, title, description, href, awaiting }) => {
               {
                 awaiting && (
                   <span
-                    className="md:ml-2 mt-1 md:mt-0 inline-flex items-center tracking-wider text-xs uppercase font-sans bg-yellow-500 bg-opacity-10 text-yellow-700 dark:text-yellow-300 rounded-full px-2 py-0.5"
+                    className="md:ml-2 mt-1 md:mt-0 inline-flex items-center tracking-wider text-xs uppercase font-sans bg-yellow-500/10 text-yellow-700 dark:text-yellow-300 rounded-full px-2 py-0.5"
                   >
                     🚀 Coming Soon
                   </span>
@@ -87,13 +89,13 @@ export const ListGroupItem = ({ data }) => {
               </div>
             )
           }
-          <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
-          <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 transform rotate-6"></div>
+          <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
+          <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 rotate-6"></div>
         </div>
         <div className="pl-4 flex-1 text-left">
           <div className="mb-2 flex-col flex items-start">
             <h4>{data.name}</h4>
-            <div className="text-sm text-black text-opacity-50 dark:text-white dark:text-opacity-50">
+            <div className="text-sm text-black/50 dark:text-white/50">
               {truncateString(data.description, textTruncateLength)}
             </div>
           </div>
@@ -119,8 +121,23 @@ export const ListGroupItem = ({ data }) => {
 }
 
 export const Event = ({ data }) => {
+  const href = `/events/${data.id}`
+  const navigate = useViewTransition()
+
+  const onClick = navigate(href, (event) => {
+    // Seed the detail page with what we already have so the shared elements
+    // exist when the transition captures the new page. Only list items that
+    // carry a location id match the detail shape closely enough.
+    if (data.location) mutate(`/api/events/${data.id}`, (current) => current ?? { item: data }, false)
+    const card = event.currentTarget
+    return [
+      [card, 'event-card'],
+      [card.querySelector('[data-vt="event-title"]'), 'event-title'],
+    ]
+  })
+
   return(
-    <BoxLink href={`/events/${data.id}`} title={`${data.name} - ${data.description}`} mt={'0'} mb={'4'}>
+    <BoxLink href={href} title={`${data.name} - ${data.description}`} mt={'0'} mb={'4'} onClick={onClick}>
       <EventInterior data={data}/>
     </BoxLink>
   )
@@ -138,13 +155,13 @@ export const Credit = ({ data }) => {
             width={'48'}
             className="relative z-10 rounded-full"
           />
-          <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
-          <div className="absolute filter opacity-40 blur-lg bg-gradient-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 transform rotate-6"></div>
+          <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-red-500 to-blue-500 top-0 bottom-0 left-0 right-0 rounded-full z-0"></div>
+          <div className="absolute opacity-40 blur-lg bg-linear-to-tl from-yellow-500 to-purple-500 top-0 bottom-0 left-0 right-0 rounded-full z-0 rotate-6"></div>
         </div>
         <div className="pl-4 flex-1">
           <div className="mb-2 flex-col flex items-start">
             <h4>{data.name}</h4>
-            <div className="text-sm text-black text-opacity-50 dark:text-white dark:text-opacity-50">
+            <div className="text-sm text-black/50 dark:text-white/50">
               {data.description}
             </div>
           </div>
@@ -173,7 +190,7 @@ export const Interview = ({item}) => {
   return (
     <Link
       href={`interviews/${item.slug}`}
-      className="bg-gray-400 bg-opacity-10 rounded-lg shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover dark:bg-gray-500 dark:bg-opacity-10 backdrop-filter backdrop-blur-2xl relative flex flex-col-reverse justify-items-start items-start p-4 mb-4 w-full h-96 transform transition hover:scale-105">
+      className="bg-gray-400/10 dark:bg-gray-500/10 rounded-lg shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover backdrop-blur-2xl relative flex flex-col-reverse justify-items-start items-start p-4 mb-4 w-full h-96 transition hover:scale-105">
 
       <div className="relative z-10">
         <h4 className="block mt-0 mb-0">{item.frontmatter.name}</h4>
@@ -190,13 +207,13 @@ export const Interview = ({item}) => {
       >
       </div>
       <div
-        className="absolute z-5 top-0 bottom-0 left-0 right-0 rounded-lg bg-gradient-to-t from-white to-transparent dark:from-black"
+        className="absolute z-5 top-0 bottom-0 left-0 right-0 rounded-lg bg-linear-to-t from-white to-transparent dark:from-black"
       ></div>
       <div
         className={`absolute z-0 opacity-20 bg-blend-multiply top-0 bottom-0 left-0 right-0 rounded-lg ${getRandomGradient(bgColors)}`}
       ></div>
       <div
-        className={`absolute transform -z-5 top-0 bottom-0 left-0 filter blur opacity-10 right-0 rounded-lg bg-gradient-to-t ${getRandomGradient(fromColors)} ${getRandomGradient(viaColors)} ${getRandomGradient(toColors)}`}
+        className={`absolute -z-5 top-0 bottom-0 left-0 blur-sm opacity-10 right-0 rounded-lg bg-linear-to-t ${getRandomGradient(fromColors)} ${getRandomGradient(viaColors)} ${getRandomGradient(toColors)}`}
       ></div>
 
     </Link>

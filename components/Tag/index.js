@@ -28,7 +28,7 @@ const getType = color => {
 const Tag = ({color, children, mt, mr}) => {
   return(
     <span
-      className={`${MR[mr] || ''} ${MT[mt] || ''} rounded-full inline-flex items-center text-xs tracking-wide py-1 px-3 border bg-white bg-opacity-100 shadow dark:bg-white dark:bg-opacity-5 dark:border-white dark:border-opacity-10 text-black text-opacity-100 dark:text-white dark:text-opacity-100`}
+      className={`${MR[mr] || ''} ${MT[mt] || ''} rounded-full inline-flex items-center text-xs tracking-wide py-1 px-3 border bg-white dark:bg-white/5 shadow-sm dark:border-white/10 text-black dark:text-white`}
     >
       {
         color && (
